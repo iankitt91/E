@@ -5,7 +5,7 @@ import { productContext } from '../Context/ShopContext';
 
 const Navbar = () => {
   const [menuIcon,setMenuIcon] = useState(false);
-  const {setShowsearch} = useContext(productContext);
+  const {setShowsearch,getCartCount} = useContext(productContext);
 
 
   return (
@@ -37,7 +37,7 @@ const Navbar = () => {
       <div className='flex items-center gap-6'>
         <img onClick={()=>setShowsearch(true)} className='w-5 cursor-pointer' src={assets.search_icon} alt="" />
         <div className='group relative'>
-          <img className='w-5 cursor-pointer' src={assets.profile_icon} alt="" />
+          <Link to='/login'><img className='w-5 cursor-pointer' src={assets.profile_icon} alt="" /></Link>
           <div className='group-hover:block hidden absolute dropdown-menu right-0 pt-4'>
             <div className='flex flex-col gap-2 w-36 px-5 py-3 bg-slate-100 text-gray-500 rounded '>
               <p className='hover:text-black cursor-pointer'>My Profile</p>
@@ -48,7 +48,7 @@ const Navbar = () => {
         </div>
         <Link to='/cart' className='relative'>
             <img className='w-5' src={assets.cart_icon} alt="" />
-            <p className='absolute right-[-5px] bottom-[-5px] w-4 text-center text-white bg-black rounded-full aspect-square text-[8px] leading-4'>10</p>
+            <p className='absolute right-[-5px] bottom-[-5px] w-4 text-center text-white bg-black rounded-full aspect-square text-[8px] leading-4'>{getCartCount()}</p>
         </Link>
         <img onClick={()=>setMenuIcon(true)} className='w-5 cursor-pointer sm:hidden' src={assets.menu_icon} alt="" />
       </div>

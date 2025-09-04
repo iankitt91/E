@@ -6,9 +6,9 @@ import {BrowserRouter} from 'react-router-dom'
 import ShopContext from './Context/ShopContext.jsx'
 
 createRoot(document.getElementById('root')).render(
-  <ShopContext>
-    <BrowserRouter>
+  <BrowserRouter>
+    <ShopContext>
       <App />
-    </BrowserRouter>
-  </ShopContext>
+    </ShopContext>
+  </BrowserRouter>
 )
